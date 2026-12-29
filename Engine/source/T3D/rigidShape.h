@@ -218,6 +218,13 @@ class RigidShape: public ShapeBase
    bool resolveCollision(Rigid& ns,CollisionList& cList, F32 dt);
    bool resolveDisplacement(Rigid& ns,CollisionState *state,F32 dt);
    void checkTriggers();
+
+   /// Called for every collision impulse this body receives, on server and client.
+   /// It runs in the middle of a physics step, so only record the values here.
+   /// @param point     Contact point in world space
+   /// @param impulse   Change in momentum in world space
+   virtual void onBodyImpact(const Point3F& point, const VectorF& impulse) {}
+
    static void findCallback(SceneObject* obj,void * key);
 
    void setPosition(const Point3F& pos,const QuatF& rot);

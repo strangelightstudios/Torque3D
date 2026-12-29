@@ -1373,16 +1373,27 @@ bool RigidShape::resolveCollision(Rigid&  ns,CollisionList& cList, F32 dt)
 
             // Apply impulses to the rigid body to keep it from
             // penetrating the surface.
+            const Point3F oldMomentum = ns.linMomentum;
+            RigidShape* struckShape = NULL;
             if (c.object->getTypeMask() & VehicleObjectType)
             {
                   RigidShape* otherRigid = dynamic_cast<RigidShape*>(c.object);
                   if (otherRigid)
+                  {
                      ns.resolveCollision(cList[i].point, cList[i].normal, &otherRigid->mRigid);
+                     struckShape = otherRigid;
+                  }
                   else
                      ns.resolveCollision(cList[i].point, cList[i].normal);
             }
             else ns.resolveCollision(cList[i].point, cList[i].normal);
             collided = true;
+
+            // Tell both bodies where they were hit and how hard
+            const VectorF impulse = ns.linMomentum - oldMomentum;
+            onBodyImpact(c.point, impulse);
+            if (struckShape)
+               struckShape->onBodyImpact(c.point, -impulse);
 
             // Keep track of objects we collide with
             if (!isGhost() && c.object->getTypeMask() & ShapeBaseObjectType)

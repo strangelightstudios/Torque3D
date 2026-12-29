@@ -163,6 +163,8 @@ class WheeledVehicle: public Vehicle
 {
    typedef Vehicle Parent;
 
+protected:
+
    enum MaskBits 
    {
       WheelMask    = Parent::NextFreeMask << 0,
