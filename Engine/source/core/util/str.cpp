@@ -466,17 +466,9 @@ struct StringInternTable : public HashTable< String::StringData*, String::String
    DataChunker mChunker;
 };
 
+/// Never freed: static Strings may point into the table and are destroyed at
+/// exit in an unknown order.
 static StringInternTable* sInternTable;
-
-struct KillInternTable
-{
-   ~KillInternTable()
-   {
-      if( sInternTable )
-         delete sInternTable;
-   }
-};
-static KillInternTable sKillInternTable;
 
 //-----------------------------------------------------------------------------
 
